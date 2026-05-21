@@ -1,0 +1,6 @@
+# Local config — contains real Google Form URL. Never commit.
+config.js
+
+# Local env file
+.env
+.env.local
