@@ -308,12 +308,22 @@
   /* ───────────────────────── letter paper card ─────────────────────── */
   .paper-stage{
     position:absolute; inset:0;
-    display:grid; place-items:center;
-    padding:clamp(40px,6vw,80px);
+    overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+    pointer-events:none;
+  }
+  .paper-stage-inner{
+    min-height:100%;
+    box-sizing:border-box;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:clamp(32px,5vw,80px) clamp(20px,4vw,60px);
     pointer-events:none;
   }
   .paper{
     pointer-events:auto;
+    flex-shrink:0;
     width:min(580px, 92vw);
     background:
       radial-gradient(120% 80% at 50% 0%, var(--cream-2) 0%, var(--cream) 40%, var(--cream-3) 100%);
@@ -539,7 +549,7 @@
     overflow:hidden; max-height:0; opacity:0;
     transition: max-height 500ms ease, opacity 400ms ease, margin 400ms ease;
   }
-  .rsvp-extras.open{ max-height:600px; opacity:1; margin-top:22px }
+  .rsvp-extras.open{ max-height:2000px; opacity:1; margin-top:22px }
   .extras-inner{ display:flex; flex-direction:column; gap:18px; padding-top:6px }
 
   .field{ display:flex; flex-direction:column; gap:8px }
@@ -672,6 +682,16 @@
     .seal{ width:96px }
     .seal-cap{ display:none }
     .name-script{ font-size:clamp(96px, 26vw, 180px) }
+
+    .paper-stage-inner{ padding:24px 14px; }
+    .paper{ padding:36px 26px; width:100%; max-width:100%; }
+    .letter-greet{ font-size:44px; }
+    .thanks-greet{ font-size:48px; }
+    .rsvp-prompt{ font-size:28px; }
+    .letter-body{ font-size:17px; }
+    .detail-value{ font-size:17px; }
+    .detail-row{ grid-template-columns:84px 1fr; gap:12px; }
+    .send-btn{ font-size:19px; padding:16px 18px; }
   }
 </style>
 </head>

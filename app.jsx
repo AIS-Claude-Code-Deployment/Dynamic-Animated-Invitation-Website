@@ -306,9 +306,11 @@ function PaperCard({ children, pageKey }) {
 
   return (
     <div className="paper-stage">
-      <div className={"paper " + (mounted ? "in" : "")}>
-        <div className="page page-enter" key={pageKey}>
-          {children}
+      <div className="paper-stage-inner">
+        <div className={"paper " + (mounted ? "in" : "")}>
+          <div className="page page-enter" key={pageKey}>
+            {children}
+          </div>
         </div>
       </div>
     </div>
